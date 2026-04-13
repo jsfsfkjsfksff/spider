@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>邮件智能推荐系统 | 管理控制台</title>
+    <!-- 引入快速美观的字体和极简样式 -->
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f4f6f9; 
+            margin: 0; padding: 30px; color: #333; 
+        }
+        h1, h2, h3 { color: #2c3e50; }
+        .header { margin-bottom: 30px; text-align: center; }
+        .card { 
+            background: #fff; border-radius: 10px; padding: 25px; 
+            margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 14px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; font-weight: 600; color: #555; }
+        tr:hover { background-color: #fdfdfd; }
+        .tag-badge {
+            background-color: #e3f2fd; color: #1976d2;
+            padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; display: inline-block;
+        }
+        .weight-list { margin: 0; padding-left: 20px; list-style-type: circle; color: #666; }
+        .weight-score { color: #e74c3c; font-weight: bold; }
+        a.link-btn { color: #3498db; text-decoration: none; font-weight: 500;}
+        a.link-btn:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 智能邮件推送系统 - 控制台</h1>
+        <p style="color: #7f8c8d;">动态用户画像与内容物料池</p>
+    </div>
+
+    <!-- 用户与画像区域 -->
+    <div class="card">
+        <h2>👥 当前用户及动态画像 (越点分数越高)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>用户ID</th>
+                    <th>昵称</th>
+                    <th>推送邮箱</th>
+                    <th>动态兴趣权重 (点击干预)</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="'#'+${user.id}">1</td>
+                    <td th:text="${user.username}" style="font-weight:bold;">User</td>
+                    <td th:text="${user.email}">user@test.com</td>
+                    <td>
+                        <ul class="weight-list">
+                            <!-- 遍历判断当前权重属于该用户 -->
+                            <li th:each="weight : ${weights}" th:if="${weight.user.id == user.id}">
+                                <span th:text="${weight.tag.name}">Tag</span> 偏好分：
+                                <span class="weight-score" th:text="${weight.weight}">10</span>
+                            </li>
+                            <li th:if="${#lists.isEmpty(weights)}">尚未建立画像</li>
+                        </ul>
+                    </td>
+                    <td><span style="color:green; font-weight:bold;" th:if="${user.isActive}">已订阅</span></td>
+                    <td>
+                        <a class="link-btn" th:href="@{'/preview/' + ${user.id}}" target="_blank">✉️ 预览定制邮件</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 内容池区域 -->
+    <div class="card">
+        <h2>📚 系统内容物料池 (待推送库)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th width="8%">文章ID</th>
+                    <th width="15%">分类标签</th>
+                    <th width="40%">文章标题</th>
+                    <th width="20%">入库时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="article : ${articles}">
+                    <td th:text="'#'+${article.id}">1</td>
+                    <td><span class="tag-badge" th:text="${article.tag.name}">Tag</span></td>
+                    <td style="font-weight: 500;" th:text="${article.title}">Title</td>
+                    <td th:text="${#temporals.format(article.createdAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                    <td>
+                        <a class="link-btn" th:href="${article.url}" target="_blank">预览原文 ↗</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

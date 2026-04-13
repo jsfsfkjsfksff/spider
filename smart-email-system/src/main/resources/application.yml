@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/email_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 200573Wenrui# # 请替换为实际的数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # jpa was removed
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: update # 自动建表/更新表结构
+  #   show-sql: true
+
+  mail:
+    host: smtp.qq.com # 示例：163邮箱
+    port: 465
+    username: 3824492861@qq.com # 请替换为发件邮箱
+    password: lqnwrhdsnloscejc # 请替换为邮箱授权码
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+            required: true
+
+server:
+  port: 8080
+
+# 自定义配置
+app:
+  track-domain: "http://localhost:8080/track"
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
